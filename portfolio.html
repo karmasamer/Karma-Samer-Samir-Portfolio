@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karma Samer · CS Portfolio</title>
+  <!-- Font Awesome for icons (v6 free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #1e293b;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / nav */
+    .navbar {
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+      background: rgba(255,255,255,0.85);
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #1e293b;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #2563eb;
+    }
+
+    /* sections general */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60%;
+      height: 4px;
+      background: linear-gradient(to right, #2563eb, #a78bfa);
+      border-radius: 4px;
+    }
+
+    /* about + USP combined */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .usp-card {
+      background: white;
+      padding: 28px;
+      border-radius: 28px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,0,0,0.02);
+    }
+
+    .usp-badge {
+      background: #e0e7ff;
+      color: #1e40af;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .usp-card p {
+      font-size: 1.3rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .highlight {
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    /* education chips */
+    .edu-item {
+      background: white;
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      border: 1px solid #f0f0f0;
+    }
+
+    .edu-left h3 {
+      font-weight: 600;
+      font-size: 1.3rem;
+    }
+    .edu-left p {
+      color: #475569;
+    }
+    .edu-right {
+      background: #f1f5f9;
+      padding: 8px 18px;
+      border-radius: 60px;
+      font-weight: 500;
+      color: #0f172a;
+    }
+
+    /* skills cloud */
+    .skills-category {
+      margin-bottom: 32px;
+    }
+    .skills-category h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #334155;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .skill-tag {
+      background: white;
+      padding: 10px 22px;
+      border-radius: 40px;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      border: 1px solid #e2e8f0;
+      transition: 0.15s;
+    }
+    .skill-tag i {
+      margin-right: 6px;
+      color: #2563eb;
+      font-size: 0.9rem;
+    }
+    .skill-tag:hover {
+      border-color: #2563eb;
+      transform: translateY(-2px);
+    }
+
+    /* project grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+      transition: 0.2s ease;
+      border: 1px solid #f1f1f1;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 30px rgba(37,99,235,0.08);
+      border-color: #dbeafe;
+    }
+    .project-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      color: #2563eb;
+    }
+    .project-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .project-sub {
+      font-size: 0.9rem;
+      color: #2563eb;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+    .project-desc {
+      color: #475569;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .project-tech {
+      font-size: 0.9rem;
+      color: #64748b;
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 14px;
+      margin-top: auto;
+    }
+    .project-tech i {
+      margin-right: 6px;
+      color: #2563eb;
+    }
+
+    /* services */
+    .services-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .service-item {
+      background: white;
+      padding: 18px 26px;
+      border-radius: 60px;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      border: 1px solid #e9eef3;
+      transition: 0.1s;
+    }
+    .service-item i {
+      color: #2563eb;
+      margin-right: 8px;
+    }
+
+    /* contact & footer */
+    .contact-section {
+      background: white;
+      border-radius: 48px 48px 0 0;
+      padding: 56px 0;
+      margin-top: 16px;
+    }
+    .contact-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .contact-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 12px 22px;
+      border-radius: 60px;
+      transition: 0.2s;
+    }
+    .contact-item i {
+      font-size: 1.3rem;
+      color: #2563eb;
+    }
+    .contact-item a {
+      text-decoration: none;
+      color: #1e293b;
+      font-weight: 500;
+    }
+    .contact-item:hover {
+      background: #e0e7ff;
+    }
+    .copyright {
+      text-align: center;
+      color: #64748b;
+      padding: 28px 0 20px;
+      border-top: 1px solid #e9eef3;
+      margin-top: 32px;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;  /* keep it simple, no mobile menu */
+      }
+      .nav-content {
+        justify-content: center;
+      }
+      .contact-flex {
+        flex-direction: column;
+        align-items: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-content">
+      <span class="logo">Karma Samer</span>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ABOUT + USP (united) -->
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <h1 class="section-title">About me</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">I'm <span class="highlight">Karma Samer Samir</span>, a sophomore Computer Science student at Misr International University (MIU).</p>
+            <p style="color: #334155; margin-bottom: 24px;">I am passionate about software development and problem solving, with practical experience gained through academic projects in data structures, object-oriented programming, digital logic design, and computer organization.</p>
+            <p>I enjoy building structured and efficient applications that solve real problems while strengthening my understanding of core computer science concepts. I am currently seeking internship opportunities to further develop my technical and collaborative skills.</p>
+          </div>
+          <div class="usp-card">
+            <div class="usp-badge"><i class="fas fa-bolt" style="margin-right: 6px;"></i>my USP</div>
+            <p>I build efficient software solutions using strong computer science fundamentals and hands-on academic project experience.</p>
+            <div style="margin-top: 24px; display: flex; gap: 12px; color: #2563eb;">
+              <span style="background: #dbeafe; padding: 6px 12px; border-radius: 30px; font-size: 0.9rem;"><i class="fas fa-check-circle"></i> fundamentals first</span>
+              <span style="background: #dbeafe; padding: 6px 12px; border-radius: 30px; font-size: 0.9rem;"><i class="fas fa-rocket"></i> project-ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- education compact -->
+        <div style="margin-top: 48px;">
+          <div class="edu-item">
+            <div class="edu-left">
+              <h3>Misr International University (MIU)</h3>
+              <p>Bachelor of Computer Science — Sophomore</p>
+            </div>
+            <div class="edu-right">2024 – present</div>
+          </div>
+          <div class="edu-item" style="margin-top: 12px;">
+            <div class="edu-left">
+              <h3>Nefertari International School</h3>
+              <p>High School Diploma</p>
+            </div>
+            <div class="edu-right">Graduated</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" style="background: #f9fafc;">
+      <div class="container">
+        <h2 class="section-title">Skills & tools</h2>
+        <div class="skills-category">
+          <h3><i class="fas fa-code" style="margin-right: 8px;"></i>Programming</h3>
+          <div class="skill-tags">
+            <span class="skill-tag"><i class="fab fa-cuttlefish"></i> C++</span>
+            <span class="skill-tag"><i class="fab fa-java"></i> Java</span>
+            <span class="skill-tag"><i class="fas fa-cubes"></i> OOP</span>
+            <span class="skill-tag"><i class="fas fa-puzzle-piece"></i> Problem Solving</span>
+          </div>
+        </div>
+        <div class="skills-category">
+          <h3><i class="fas fa-microchip"></i> Computer Science</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Data Structures</span>
+            <span class="skill-tag">Algorithms</span>
+            <span class="skill-tag">Digital Logic Design</span>
+            <span class="skill-tag">Computer Organization</span>
+          </div>
+        </div>
+        <div class="skills-category">
+          <h3><i class="fas fa-tools"></i> Tools</h3>
+          <div class="skill-tags">
+            <span class="skill-tag"><i class="fab fa-git-alt"></i> Git & GitHub</span>
+            <span class="skill-tag"><i class="fas fa-code"></i> VS Code</span>
+            <span class="skill-tag"><i class="fas fa-laptop"></i> NetBeans</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS (two rows with all 5 projects) -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">My projects</h2>
+        <div class="projects-grid">
+          <!-- Contact List System -->
+          <div class="project-card">
+            <div class="project-icon"><i class="fas fa-address-book"></i></div>
+            <div class="project-title">Contact List System</div>
+            <div class="project-sub">Data Structures</div>
+            <p class="project-desc">Developed a contact management application supporting searching, updating, and deleting contacts using efficient data structures.</p>
+            <div class="project-tech"><i class="fas fa-tag"></i> C++, Data Structures</div>
+          </div>
+          <!-- Digital Clock -->
+          <div class="project-card">
+            <div class="project-icon"><i class="fas fa-clock"></i></div>
+            <div class="project-title">Digital Clock</div>
+            <div class="project-sub">Digital Logic Design</div>
+            <p class="project-desc">Designed a digital clock system applying logic gates and circuit timing concepts.</p>
+            <div class="project-tech"><i class="fas fa-tag"></i> Logic Design</div>
+          </div>
+          <!-- Motion Sensor Detector -->
+          <div class="project-card">
+            <div class="project-icon"><i class="fas fa-motion-sensor"></i></div>
+            <div class="project-title">Motion Sensor Detector</div>
+            <div class="project-sub">Computer Organization</div>
+            <p class="project-desc">Implemented a motion detection simulation demonstrating interaction between hardware components and processing systems.</p>
+            <div class="project-tech"><i class="fas fa-tag"></i> Hardware simulation</div>
+          </div>
+          <!-- Memory Match Game (OOP) -->
+          <div class="project-card">
+            <div class="project-icon"><i class="fas fa-brain"></i></div>
+            <div class="project-title">Memory Match Game</div>
+            <div class="project-sub">OOP</div>
+            <p class="project-desc">Built an interactive memory matching game using object-oriented programming principles.</p>
+            <div class="project-tech"><i class="fas fa-tag"></i> Java / OOP</div>
+          </div>
+          <!-- Student Grade Tracker -->
+          <div class="project-card">
+            <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="project-title">Student Grade Tracker</div>
+            <div class="project-sub">Problem Solving</div>
+            <p class="project-desc">Created a grading system that calculates and tracks student academic performance automatically.</p>
+            <div class="project-tech"><i class="fas fa-tag"></i> C++ / algorithms</div>
+          </div>
+        </div>
+        <!-- extra hint: two lines from ppt combined -->
+        <p style="text-align: center; margin-top: 28px; color: #4b5563;"><i class="fas fa-lightbulb"></i> academic projects that merge theory with practice</p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" style="background: #f9fafc;">
+      <div class="container">
+        <h2 class="section-title">Services</h2>
+        <div class="services-list">
+          <span class="service-item"><i class="fas fa-laptop-code"></i> Beginner Software Development</span>
+          <span class="service-item"><i class="fas fa-terminal"></i> Console Applications</span>
+          <span class="service-item"><i class="fas fa-graduation-cap"></i> Academic Programming Projects</span>
+          <span class="service-item"><i class="fas fa-sitemap"></i> Algorithm Implementation</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT + FOOTER -->
+    <div class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-flex">
+          <div>
+            <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 6px;">Let's connect</h2>
+            <p style="color: #334155;">Open to internship and collaboration opportunities.</p>
+          </div>
+          <div class="contact-links">
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:karmasamer06@gmail.com">karmasamer06@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <i class="fab fa-linkedin-in"></i>
+              <a href="https://www.linkedin.com/in/karmasamer/" target="_blank">linkedin.com/in/karmasamer/</a>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </main>
+</body>
+</html>
